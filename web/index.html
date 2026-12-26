@@ -1,5 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mixshift | A statistics lab</title><meta name="description" content="Explore Berkeley's 1973 admissions table. Change the mix, hold the rates still, and test your reasoning on three new examples."><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
-<body><header><div class="wrap mast"><div class="brand"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path stroke="#136962" stroke-width="6" fill="none" d="M1 6H9C19 6 17 26 27 26H35"/><path stroke="#c25228" stroke-width="6" fill="none" d="M1 26H9C19 26 17 6 27 6H35"/></svg>Mixshift</div><span class="course">Statistics lab</span><div class="tools"><button id="guide">Field notes</button><button id="export">Export notes</button></div></div></header>
-<main class="wrap"><nav aria-label="Cases" id="tabs"></nav><section id="stage" aria-label="Learning activity"></section><footer><a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html">Berkeley data source</a><a href="admissions.csv" download>Raw CSV</a><a href="https://github.com/rishabhcli/mixshift-lab">Source code</a><button id="reset">Start over</button></footer></main>
-<dialog id="notes"><form method="dialog"><button>Close</button></form><h2>Reading the lab</h2><p>Each bar is one group. A segment’s width is the share of that group in a row. Its filled height is the success rate inside the row. The total filled area gives the overall rate.</p><h3>What changes?</h3><p>At 0%, each group uses its original mix. At 100%, both use the pooled share of each row. A row with 933 of 4,526 applications gets a weight of 20.6% in both groups. Halfway, each weight is the midpoint between its own share and that pooled share.</p><p>The rates inside the rows never change. Multiply each rate by its current weight and add those products to get the displayed average. Calculations use unrounded values.</p><h3>What does this tell us?</h3><p>Changing the mix can reverse a comparison, shrink a gap, or remove it. This exercise describes a mathematical comparison. It does not tell us what would have happened to individual applicants.</p><p>Berkeley’s table uses two historical categories. The other three datasets are invented for practice. Predictions stay in this tab until you reset or refresh. Export saves a text file on your device.</p></dialog>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mixshift | A statistics lab</title>
+    <meta
+      name="description"
+      content="Explore Berkeley's 1973 admissions table. Change the mix, hold the rates still, and test your reasoning on three new examples."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <div class="brand">
+          <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
+            <path
+              stroke="#136962"
+              stroke-width="6"
+              fill="none"
+              d="M1 6H9C19 6 17 26 27 26H35"
+            />
+            <path
+              stroke="#c25228"
+              stroke-width="6"
+              fill="none"
+              d="M1 26H9C19 26 17 6 27 6H35"
+            /></svg
+          >Mixshift
+        </div>
+        <span class="course">Statistics lab</span>
+        <div class="tools">
+          <button id="guide">Field notes</button
+          ><button id="export">Export notes</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="Cases" id="tabs"></nav>
+      <section id="stage" aria-label="Learning activity"></section>
+      <footer>
+        <a
+          href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html"
+          >Berkeley data source</a
+        ><a href="admissions.csv" download>Raw CSV</a
+        ><a href="https://github.com/rishabhcli/mixshift-lab">Source code</a
+        ><button id="reset">Start over</button>
+      </footer>
+    </main>
+    <dialog id="notes">
+      <form method="dialog"><button>Close</button></form>
+      <h2>Reading the lab</h2>
+      <p>
+        Each bar is one group. A segment’s width is the share of that group in a
+        row. Its filled height is the success rate inside the row. The total
+        filled area gives the overall rate.
+      </p>
+      <h3>What changes?</h3>
+      <p>
+        At 0%, each group uses its original mix. At 100%, both use the pooled
+        share of each row. A row with 933 of 4,526 applications gets a weight of
+        20.6% in both groups. Halfway, each weight is the midpoint between its
+        own share and that pooled share.
+      </p>
+      <p>
+        The rates inside the rows never change. Multiply each rate by its
+        current weight and add those products to get the displayed average.
+        Calculations use unrounded values.
+      </p>
+      <h3>What does this tell us?</h3>
+      <p>
+        Changing the mix can reverse a comparison, shrink a gap, or remove it.
+        This exercise describes a mathematical comparison. It does not tell us
+        what would have happened to individual applicants.
+      </p>
+      <p>
+        Berkeley’s table uses two historical categories. The other three
+        datasets are invented for practice. Predictions stay in this tab until
+        you reset or refresh. Export saves a text file on your device.
+      </p>
+    </dialog>
+  </body>
+</html>
