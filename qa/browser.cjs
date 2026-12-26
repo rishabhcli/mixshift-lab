@@ -60,7 +60,22 @@ const fs = require("node:fs");
         assert.equal(await page.locator("#check").isVisible(), false);
         await click('[data-guess="0"]');
         await check();
+        if (i === 0) {
+          for (let j = 0; j < 7; j++)
+            await page.locator("#mix").press("PageUp");
+          for (let j = 0; j < 7; j++)
+            await page.locator("#mix").press("ArrowRight");
+          assert.match(
+            await page.locator("#gap").innerText(),
+            /Women higher by 0.025/,
+          );
+        }
         await page.locator("#mix").press("End");
+        if (i === 0)
+          assert.doesNotMatch(
+            await page.locator("#check").innerText(),
+            /A and B admitted/,
+          );
         assert.equal(await page.locator("#amount").innerText(), "100%");
         assert.equal(await page.locator("#check").isVisible(), true);
         assert.match(

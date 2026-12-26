@@ -32,7 +32,7 @@ const winner = (c, m) =>
     ? "Tie"
     : c.groups[m.leader] +
       " higher by " +
-      (Math.abs(m.gap) * 100).toFixed(1) +
+      (Math.abs(m.gap) * 100).toFixed(Math.abs(m.gap) < 0.001 ? 3 : 1) +
       " points";
 function render() {
   const c = cases[active],
@@ -52,14 +52,14 @@ function render() {
  <aside><div class="eyebrow">${started ? "02 / Experiment" : "01 / Predict"}</div>
  ${
    !started
-     ? `<h2>Who comes out ahead with the same mix?</h2><p>Choose a prediction to unlock the controls. The original counts are below.</p><div class="choices">${labels(
+     ? `<h2>Who comes out ahead with the same mix?</h2><p>Choose a prediction to try it. The original counts are below.</p><div class="choices">${labels(
          c,
        )
          .map((s, i) => `<button data-guess="${i}">${s}</button>`)
          .join("")}</div>`
      : `<h2>Change the mix</h2><p>Keep the rates in each row fixed. Move both groups toward the pooled mix.</p><label for="mix">Mix adjustment <output id="amount"></output></label><input type="range" id="mix" min="0" max="100" value="${r.t}"><div class="presets"><button data-set="0">Original</button><button data-set="100">Match both</button></div><p class="prediction">Your prediction: ${labels(c)[r.guess]}</p><div id="verdict" role="status"></div>`
  }</aside></div>
- <section class="check" id="check" ${r.seen ? "" : "hidden"}><div class="eyebrow">03 / Explain</div><h2>${winner(c, matched)} at the common mix.</h2><p>${c.note}</p><h3>Which claim does the evidence support?</h3><div class="answers">${exercise[active].map((s, i) => `<button data-answer="${i}" ${r.answer === null ? "" : `disabled class="${i === key[active] ? "right" : r.answer === i ? "wrong" : ""}"`}>${s}</button>`).join("")}</div>${r.answer === null ? "" : `<p role="status">${r.answer === key[active] ? "Correct." : "Review the highlighted answer."} ${exercise[active][key[active]]}</p><button class="primary" data-go="${(active + 1) % cases.length}">${active === 3 ? "Back to admissions" : "Next: " + cases[active + 1].title}</button>`}</section>
+ <section class="check" id="check" ${r.seen ? "" : "hidden"}><div class="eyebrow">03 / Explain</div><h2>${winner(c, matched)} at the common mix.</h2>${r.answer === null ? "" : `<p>${c.note}</p>`}<h3>Which claim does the evidence support?</h3><div class="answers">${exercise[active].map((s, i) => `<button data-answer="${i}" ${r.answer === null ? "" : `disabled class="${i === key[active] ? "right" : r.answer === i ? "wrong" : ""}"`}>${s}</button>`).join("")}</div>${r.answer === null ? "" : `<p role="status">${r.answer === key[active] ? "Correct." : "Review the highlighted answer."} ${exercise[active][key[active]]}</p><button class="primary" data-go="${(active + 1) % cases.length}">${active === 3 ? "Back to admissions" : "Next: " + cases[active + 1].title}</button>`}</section>
  <section class="data"><div class="sub"><h2>Inside each row</h2><span class="unit">Original counts</span></div><table><thead><tr><th>${c.by}</th>${c.groups.map((g, i) => `<th class="ink${i}">${g} · ${c.metric}</th>`).join("")}</tr></thead><tbody>${raw.parts.map((row) => `<tr><th>${row.name}</th>${row.rate.map((x, i) => `<td><span>${row.counts[i].join(" / ")}</span> <b>${pct(x)}</b></td>`).join("")}</tr>`).join("")}</tbody></table><p>${active === 0 ? "Source: UC Berkeley’s six largest graduate departments, 1973. These historical categories come from the original table." : "Synthetic practice data. No real participants."}</p></section>`;
   draw();
   if (started)
@@ -81,7 +81,7 @@ function draw() {
   $("plot").innerHTML = c.groups
     .map(
       (g, i) =>
-        `<div class="bar ink${i}"><div class="sub"><strong>${g}</strong><b>${pct(m.rates[i])}</b></div><div class="strip" role="img" aria-label="${m.parts.map((row) => `${row.name}: ${pct(row.weight[i])} of ${c.unit}, ${pct(row.rate[i])} ${c.metric}`).join("; ")}">${m.parts.map((p) => `<div class="cell" style="width:${100 * p.weight[i]}%" title="${p.name}: weight ${pct(p.weight[i])}, rate ${pct(p.rate[i])}"><i style="height:${p.rate[i] * 100}%"></i><span>${p.weight[i] > 0.048 ? p.name : ""}</span></div>`).join("")}</div></div>`,
+        `<div class="bar ink${i}"><div class="sub"><strong>${g}</strong><b>${Math.abs(m.gap) < 0.001 && m.leader !== 2 ? (m.rates[i] * 100).toFixed(3) + "%" : pct(m.rates[i])}</b></div><div class="strip" role="img" aria-label="${m.parts.map((row) => `${row.name}: ${pct(row.weight[i])} of ${c.unit}, ${pct(row.rate[i])} ${c.metric}`).join("; ")}">${m.parts.map((p) => `<div class="cell" style="width:${100 * p.weight[i]}%" title="${p.name}: weight ${pct(p.weight[i])}, rate ${pct(p.rate[i])}"><i style="height:${p.rate[i] * 100}%"></i><span>${p.weight[i] > 0.048 ? p.name : ""}</span></div>`).join("")}</div></div>`,
     )
     .join("");
   $("gap").textContent = winner(c, m);
@@ -94,7 +94,7 @@ function draw() {
   const cross = crossing(c.rows);
   $("verdict").textContent =
     r.t === 100
-      ? `${m.leader === r.guess ? "You called it." : "Compare this with your prediction."} ${cross === null ? "" : "The lead switches at " + pct(cross) + " adjustment."} See the explanation below.`
+      ? `${m.leader === r.guess ? "You called it." : "Compare this with your prediction."} ${cross === null ? "" : "The lead switches at " + pct(cross) + " adjustment."} Check your reasoning below.`
       : r.seen
         ? "Compare the changes in width with the fixed heights."
         : "Move to 100% to check your prediction.";
