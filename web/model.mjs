@@ -94,9 +94,12 @@ export function measure(rows, t = 0) {
       wins[i] += a;
     }
   }
+  const population = totals[0] + totals[1];
+  if (!Number.isSafeInteger(population))
+    throw RangeError("Pooled counts exceed integer precision");
   const rates = [0, 0];
   const parts = rows.map(([name, a, n, b, m]) => {
-    const target = (n + m) / (totals[0] + totals[1]);
+    const target = (n + m) / population;
     const rate = [a / n, b / m];
     const weight = [n / totals[0], m / totals[1]].map(
       (w) => w + (target - w) * t,
@@ -124,7 +127,10 @@ export function measure(rows, t = 0) {
   };
 }
 export function crossing(rows) {
-  const a = measure(rows).gap,
-    b = measure(rows, 1).gap;
-  return a * b < -1e-12 ? a / (a - b) : null;
+  // The interpolated gap is linear. Use the same tie rule as the displayed leader.
+  const start = measure(rows);
+  const end = measure(rows, 1);
+  if (start.leader === 2 || end.leader === 2 || start.leader === end.leader)
+    return null;
+  return start.gap / (start.gap - end.gap);
 }

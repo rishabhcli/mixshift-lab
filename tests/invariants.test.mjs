@@ -65,3 +65,23 @@ test("250 seeded tables agree with an independent aggregate and pooled calculati
     }
   }
 });
+
+test("small opposite leads cross even when their product is near zero", () => {
+  const n = 1_000_000;
+  const rows = [
+    ["A", n / 2 + 2, n + 4, n / 2, n],
+    ["B", 0, n, 1, n + 4],
+  ];
+  assert.equal(measure(rows).leader, 0);
+  assert.equal(measure(rows, 1).leader, 1);
+  const t = crossing(rows);
+  assert.ok(t > 0 && t < 1);
+  assert.equal(measure(rows, t).leader, 2);
+});
+
+test("individually precise counts must still fit in the pooled total", () => {
+  const large = Number.MAX_SAFE_INTEGER;
+  assert.throws(() => measure([["A", 0, large, 1, 1]]), RangeError);
+  assert.throws(() => measure([["A", 1, large - 3, 1, 1], ["B", 1, 4, 1, 1]]), RangeError);
+  assert.equal(measure([["A", 1, large - 1, 1, 1]]).totals[0], large - 1);
+});
