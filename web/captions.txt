@@ -1,0 +1,12 @@
+In 1973, six Berkeley departments admitted 44.5% of men and 30.4% of women.
+Each width shows a department’s share. The colored height shows its admission rate.
+Suppose both groups applied in the same proportions. Which rate would be higher?
+Change the widths. Every department keeps its original admission rates.
+At 77% of the way to the common mix, the comparison switches direction.
+Both groups now use the same weights. Women lead by 4.3 percentage points.
+This comparison alone cannot settle whether individual decisions were fair.
+The first explanation stays in the notes. A correct guess can hide faulty reasoning.
+Does matching always reverse a lead? Here is a new example with invented bus data.
+East runs more trips in quiet traffic, but it also leads in both traffic conditions.
+The gap shrinks from 25 points to 10. East still leads.
+Export saves the predictions and explanations locally for review.
